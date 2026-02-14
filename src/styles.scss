@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== AMR Agency — Global Styles ===== */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto; /* GSAP handles scroll — disable native smooth */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* Safe area for notched devices */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.4);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5E6A3 50%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #552583 0%, #8B5CF6 50%, #552583 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3),
+                0 0 60px rgba(212, 175, 55, 0.15);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 30px rgba(85, 37, 131, 0.4),
+                0 0 60px rgba(85, 37, 131, 0.2);
+  }
+
+  .stat-number {
+    @apply font-mono text-neon-green font-bold;
+  }
+}
+
+/* ===== Cinematic Film Grain Overlay ===== */
+.noise-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  /* Static noise image — no live SVG filter, no per-frame recalculation */
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAYFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArJdcIAAAAIHRSTlMACQoLDA0REhQWGBskJiovNDg/QUlTXmRyjpq2w9Xp+ylfFOwAAAVeSURBVHja7Z3bkqMwDEQNCbcQCPf//8stJBAgkNSSxszOVE0eZnZrth+6JVm2HE/46/G1dPmf+Pf/AL8S4MUvN38FVp8RSPD3HwGe/P0/wh8FwJef7h8CTPz3TwPw5e/7Z/jTA5D/CwAYfwOA8TcABH8DwPgbAJq/AeD5CwCBvwFg+RsAlr8BYPgLAIG/AWB5Z4DEewMk3hsg8d4AifcGSLw3QOK9ARLvDZB4b4DEewMk3hsg8d4AifcGSLw3QOK9ARLvDZB4b4DEewMk3hMg8d4AiXcHSLw3QOKdAYx3Bki8M0DinQES7wyQeGeAxDsDJN4ZIPHPAG8A0cYA4o0BnOAzQL0B3wMkG/A9QLbx3gNsCZK7LPCO8B4g2fjuAbKN8R4gu5uEjQ2g/5e5B/C/Oc+bA54T4D3AivluwPcAyV8B/AEAAAAAAACAX41/FxC/NV//Lpz/0QPYwPYD2v0B+K57sMKSt5LrHqzwd+BN8ncx3YMV8R58eXXJlxew4gcGesB3L/ZgxdXnoUKr0DXAk+9ei4t6EPXcB8sZ/cjuD8Wz+mMZkK/8/dJ4Xu+jCO53EM4r2O5OfWKOjFluQnM/jD3qhbxT/kM1PscnB3wAsKyA7T4kO0Oyvb5xDuxqtaNqG3BnUPMviKbhyM59W2Sdd6oGy5At2sFq2d8G6rB8RnbYbv6iAc6AjTtpNpLMb5sE3v0lPbMiAfqmHJgzR5GI5Ss3Bk2LKhS9MnGwZ0IKHGfVF1KiPb2Ik3B2K0WIMP+b5bEcaB6YM+O5oOqJuM5bMuXRN34fCDNcJWm0aHTqx1BxYOmKbXHb5yjAMqJdsGNCv2bNgyyPhOhwFv7xRaMK1w4JsKxTqhKq2MQSePxf7tn0ZFY3+hONJPjV2oI8nHYtKcZC5rBtRBdRutZ+PHZT3RXqDjCXZuJ8Gds2t4s8j5drGqxfkYSvBl8aN2m9UPVuHq0E8aEp1vXoY1KdUFUn9nCAM9W1cDSb3k4D8rR/d+aH0syQTZ51o2MBX/Fma3N3j5bXtk3LJkMnOLm1w4sA6mfN3u/Lp2b3YAkpv6ZDnF/bzRpKOKq/1EaR0e0KG+0qJdyNJyrwZqxrcVdO2Kq54eJQr+DPsLU7oN2bqBdgXW3m61xE0WjZKPt5W4k6hNrWZpRhf6D1R3Z5Pmc7I8dIR4Tnqm+Gz7MK7LrdU7dGjpxkrk31pZYMW7YEHqZdQ6q5gxPTVXXOzKrJ5Xlo9y2q7qjdVfpg8yrLIszZJNO3ks29cBXW6Mts0aCMbk7V5eMsw6iKxXOlXC3bxeTY/U6tFl7NJXnW/p8lJG44wMUiGJpVZW19N9Stt2NM/LdTVb3cLttxr+rFvMzOF5rK9Z41V99+2aeq1rOp5s6U5bUb99qRekJb1qn66k/XP1Z2l3vEjzbOUwz3y1qZ8v+/Z89C/H9/fn5MPQo+Pf7T/XGlkPa6b/fFIqj/+z+f/L9J7l3Av3HJpY6Ym++3/BNzl/jH7CKPN2bErcvYLjauT1jPqV3NyXSefH/f5K/+y8f/pfsA");
+}
+
+/* ===== Ambient Glow Utilities ===== */
+.glow-spot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+
+  &--gold {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+
+    @media (max-width: 640px) {
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  &--purple {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(85,37,131,0.10) 0%, transparent 70%);
+
+    @media (max-width: 640px) {
+      width: 350px;
+      height: 350px;
+    }
+  }
+}

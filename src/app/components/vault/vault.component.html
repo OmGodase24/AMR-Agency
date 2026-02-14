@@ -1,0 +1,55 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     THE VAULT — Exclusive lifestyle media grid
+     ═══════════════════════════════════════════════════════════════ -->
+<section
+  #vaultSection
+  id="vault"
+  class="relative py-16 sm:py-20 md:py-24 lg:py-32 xl:py-40 bg-amr-black overflow-hidden">
+
+  <!-- Ambient glow -->
+  <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] md:w-[800px] h-[300px] md:h-[400px] rounded-full bg-amr-gold/[0.03] blur-[100px]"></div>
+
+  <div class="max-w-[1800px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12">
+
+    <!-- Header -->
+    <div class="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16 xl:mb-20">
+      <span class="text-[8px] xs:text-[9px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.4em] text-amr-gold/60 font-mono">Exclusive Access</span>
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display tracking-wider text-white mt-2 sm:mt-3">
+        THE VAULT
+      </h2>
+      <div class="w-8 sm:w-10 md:w-12 h-px bg-amr-gold/40 mx-auto mt-3 sm:mt-4"></div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="vault-grid">
+      @for (img of images; track img.src; let i = $index) {
+        <div
+          #vaultItem
+          class="vault-item group relative overflow-hidden rounded-lg cursor-pointer"
+          [class.vault-tall]="img.size === 'tall'"
+          [class.vault-wide]="img.size === 'wide'">
+
+          <!-- Image with grayscale filter -->
+          <img
+            [src]="img.src"
+            [alt]="img.alt"
+            [style.object-position]="img.position || 'center top'"
+            class="vault-image w-full h-full object-cover"
+            loading="lazy" />
+
+          <!-- Hover overlay gradient -->
+          <div class="absolute inset-0 bg-gradient-to-t from-amr-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <!-- Corner accent on hover -->
+          <div class="absolute bottom-3 right-3 w-6 h-6 border-r border-b border-amr-gold/0 group-hover:border-amr-gold/60 transition-all duration-500"></div>
+        </div>
+      }
+    </div>
+
+    <!-- Subtle tagline -->
+    <p class="text-center text-white/20 text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] uppercase mt-8 sm:mt-10 md:mt-12 lg:mt-16">
+      Lifestyle. Legacy. Legends.
+    </p>
+
+  </div>
+</section>

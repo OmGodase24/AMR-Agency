@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.roster-container {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  /* Nest Hub and short viewports — constrain height */
+  @media (max-height: 650px) {
+    min-height: 500px;
+  }
+}
+
+.roster-track {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}

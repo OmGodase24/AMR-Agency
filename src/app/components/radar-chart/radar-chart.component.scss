@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.radar-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(57, 255, 20, 0.15));
+}
+
+.grid-ring {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.08);
+  stroke-width: 0.8;
+
+  &--outer {
+    stroke: rgba(212, 175, 55, 0.2);
+    stroke-width: 1;
+  }
+}
+
+.axis-line {
+  stroke: rgba(212, 175, 55, 0.1);
+  stroke-width: 0.6;
+}
+
+.data-polygon {
+  fill: rgba(57, 255, 20, 0.1);
+  stroke: #39ff14;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(57, 255, 20, 0.4));
+}
+
+.data-dot {
+  fill: #39ff14;
+  filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.6));
+}
+
+.radar-label {
+  fill: rgba(212, 175, 55, 0.7);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.radar-value {
+  fill: #39ff14;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}

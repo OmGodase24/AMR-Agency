@@ -1,0 +1,43 @@
+<section class="relative w-full py-10 sm:py-14 md:py-20 bg-amr-black overflow-hidden select-none">
+
+  <!-- Subtle border accents -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"></div>
+
+  <!-- Left fade mask -->
+  <div class="absolute left-0 top-0 bottom-0 w-16 sm:w-24 md:w-40 z-10 pointer-events-none
+              bg-gradient-to-r from-amr-black to-transparent"></div>
+
+  <!-- Right fade mask -->
+  <div class="absolute right-0 top-0 bottom-0 w-16 sm:w-24 md:w-40 z-10 pointer-events-none
+              bg-gradient-to-l from-amr-black to-transparent"></div>
+
+  <!-- Marquee track — TWO identical copies for seamless looping -->
+  <div #marqueeTrack class="marquee-track flex items-center whitespace-nowrap w-max">
+
+    <!-- Copy 1 -->
+    <div class="flex items-center shrink-0">
+      @for (phrase of phrases; track $index) {
+        <span class="marquee-text font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl uppercase font-bold tracking-wider leading-none">
+          {{ phrase }}
+        </span>
+        <span class="text-2xl sm:text-4xl md:text-5xl text-amr-gold/30 mx-4 sm:mx-6 md:mx-10 font-mono pointer-events-none" aria-hidden="true">
+          ///
+        </span>
+      }
+    </div>
+
+    <!-- Copy 2 (duplicate for seamless loop) -->
+    <div class="flex items-center shrink-0" aria-hidden="true">
+      @for (phrase of phrases; track $index) {
+        <span class="marquee-text font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl uppercase font-bold tracking-wider leading-none">
+          {{ phrase }}
+        </span>
+        <span class="text-2xl sm:text-4xl md:text-5xl text-amr-gold/30 mx-4 sm:mx-6 md:mx-10 font-mono pointer-events-none" aria-hidden="true">
+          ///
+        </span>
+      }
+    </div>
+
+  </div>
+</section>

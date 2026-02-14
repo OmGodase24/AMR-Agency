@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.hero-section {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-headline {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  text-shadow:
+    0 0 60px rgba(212, 175, 55, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}

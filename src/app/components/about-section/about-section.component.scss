@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════
+   About Section — editorial styles
+   ═══════════════════════════════════════════ */
+
+:host {
+  display: block;
+}
+
+/* Massive title glow */
+.title-massive {
+  text-shadow: 0 0 60px rgba(212, 175, 55, 0.08);
+}
+
+/* Content-block will-change for GPU compositing */
+.content-block {
+  will-change: transform, opacity;
+}
+
+/* Leader card hover lift */
+.leader-card {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.08);
+  }
+}
+
+/* Signature path will-change for draw animation */
+.signature-path {
+  will-change: stroke-dashoffset;
+  fill: none;
+}
+
+/* Sticky title — native CSS sticky, works cleanly inside grid */
+.sticky-title-wrapper {
+  position: sticky;
+  top: 100px;
+
+  @media (max-height: 700px) {
+    top: 70px;
+  }
+}

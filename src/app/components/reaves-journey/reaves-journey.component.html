@@ -1,0 +1,307 @@
+<section
+  #journeySection
+  id="journey"
+  class="journey-section relative w-full bg-amr-black overflow-x-clip overflow-y-visible">
+
+  <!-- ═══ Graph Section ════════════════════════════════════════ -->
+  <div class="relative w-full pt-24 sm:pt-32 md:pt-44 overflow-hidden">
+
+    <!-- Accent border top -->
+    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amr-gold/20 to-transparent"></div>
+
+    <!-- Ambient glows -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(212,175,55,0.04)_0%,_transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(85,37,131,0.04)_0%,_transparent_60%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center mb-10 sm:mb-14 md:mb-20">
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] text-amr-gold/80">Client Spotlight</span>
+        <h2 class="text-2xl sm:text-3xl md:text-5xl font-display tracking-wider text-white mt-2">THE REAVES ASCENT</h2>
+        <p class="text-xs sm:text-sm text-white/30 mt-3 max-w-md mx-auto">
+          From undrafted to untouchable. The journey of Austin Reaves.
+        </p>
+        <div class="w-8 sm:w-12 h-px bg-amr-gold mx-auto mt-4"></div>
+      </div>
+
+      <!-- Graph wrapper — responsive aspect ratio -->
+      <div #graphContainer class="graph-container relative w-full">
+
+        <!-- SVG -->
+        <svg
+          [attr.viewBox]="'0 0 ' + svgW + ' ' + svgH"
+          class="w-full h-full"
+          preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#D4AF37" stop-opacity="0.6" />
+              <stop offset="50%"  stop-color="#F5E6A3" stop-opacity="1" />
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.8" />
+            </linearGradient>
+
+            <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Horizontal grid -->
+          @for (g of gridLines; track g.y) {
+            <line
+              [attr.x1]="padL" [attr.y1]="g.y"
+              [attr.x2]="svgW - padR" [attr.y2]="g.y"
+              stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4 8" />
+          }
+
+          <!-- X-axis baseline -->
+          <line
+            [attr.x1]="padL" [attr.y1]="svgH - padB"
+            [attr.x2]="svgW - padR" [attr.y2]="svgH - padB"
+            stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+          <!-- Year labels + ticks -->
+          @for (pt of points; track pt.m.year) {
+            <line
+              [attr.x1]="pt.x" [attr.y1]="svgH - padB"
+              [attr.x2]="pt.x" [attr.y2]="svgH - padB + 8"
+              stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text
+              [attr.x]="pt.x" [attr.y]="svgH - padB + 28"
+              text-anchor="middle" class="year-label">
+              {{ pt.m.year }}
+            </text>
+          }
+
+          <!-- Glow trail (wider, blurred, behind) -->
+          <path
+            [attr.d]="pathD"
+            fill="none" stroke="#D4AF37" stroke-width="12"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.15" filter="url(#glowFilter)" />
+
+          <!-- Main journey line -->
+          <path
+            [attr.d]="pathD"
+            fill="none" stroke="url(#goldGrad)" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Milestone nodes -->
+          @for (pt of points; track pt.m.year; let i = $index) {
+            <g>
+              <!-- Pulse ring -->
+              <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="16"
+                fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.3"
+                class="node-pulse" />
+              <!-- Outer circle -->
+              <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="8"
+                fill="#050505" stroke="#D4AF37" stroke-width="3"
+                filter="url(#nodeGlow)" />
+              <!-- Centre dot -->
+              <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="3" fill="#D4AF37" />
+            </g>
+          }
+        </svg>
+
+        <!-- Info cards overlaid via absolute positioning -->
+        @for (pt of points; track pt.m.year; let i = $index) {
+          <div
+            #milestoneCard
+            class="milestone-card absolute pointer-events-none"
+            [style.left.%]="cardLeft(i)"
+            [style.top.%]="cardTop(i)"
+            [class.card-above]="pt.m.value >= 50 && i !== 0 && i !== points.length - 1"
+            [class.card-below]="pt.m.value < 50 && i !== 0 && i !== points.length - 1"
+            [class.card-last]="i === points.length - 1"
+            [class.card-first]="i === 0">
+
+            <div class="glass-card px-2 py-1.5 xs:px-3 xs:py-2 sm:px-4 sm:py-3 md:px-5 md:py-4 max-w-[100px] xs:max-w-[120px] sm:max-w-[160px] md:max-w-[200px] lg:max-w-[220px] card-inner">
+              <h4 class="text-[8px] xs:text-[9px] sm:text-[10px] md:text-xs font-display tracking-wider text-amr-gold leading-tight">
+                {{ pt.m.title }}
+              </h4>
+              <p class="text-[6px] xs:text-[7px] sm:text-[8px] md:text-[10px] text-white/50 mt-0.5 leading-snug">
+                {{ pt.m.description }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    </div> <!-- close max-w-7xl -->
+
+    <!-- bottom padding -->
+    <div class="pb-10 sm:pb-14 md:pb-20"></div>
+  </div>
+  <!-- ═══ End Graph Section ════════════════════════════════════════ -->
+
+  <!-- ═══ Narrative (scrolls normally after pin releases) ═════════ -->
+  <div class="relative bg-amr-black pb-40 sm:pb-48 md:pb-56">
+    <!-- Ambient glows for narrative area -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(212,175,55,0.04)_0%,_transparent_60%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- About Reaves — narrative block -->
+    <div class="mt-14 sm:mt-20 md:mt-28 flex flex-col lg:grid lg:grid-cols-[auto_1fr_auto_1fr] gap-8 lg:gap-10 items-start max-w-6xl mx-auto">
+
+      <!-- Reaves image — shown on ALL screen sizes -->
+      <div class="flex flex-col items-center justify-start mx-auto lg:mx-0">
+        <div class="relative group">
+          <!-- Gold ring -->
+          <div class="absolute -inset-2 rounded-2xl border border-amr-gold/20 group-hover:border-amr-gold/40 transition-colors duration-500"></div>
+          <!-- Ambient glow behind image -->
+          <div class="absolute -inset-4 bg-amr-gold/5 rounded-3xl blur-xl"></div>
+          <div class="relative w-40 sm:w-48 lg:w-56 aspect-[3/4] overflow-hidden rounded-xl">
+            <img
+              src="assets/images/reaves-action.jpg"
+              alt="Austin Reaves — Los Angeles Lakers #15 in-game action"
+              class="w-full h-full object-cover object-top"
+              loading="lazy" />
+            <!-- Bottom gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-amr-black via-transparent to-transparent"></div>
+          </div>
+          <!-- Name + number below image -->
+          <div class="text-center mt-3">
+            <span class="text-xs font-display tracking-widest text-amr-gold">#15</span>
+            <span class="mx-2 text-white/20">|</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-white/40">Guard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left column — bio -->
+      <div class="text-center lg:text-left">
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-amr-gold/60 block mb-2">About the Player</span>
+        <h3 class="text-lg sm:text-xl md:text-2xl font-display tracking-wider text-white leading-snug">
+          Austin Reaves
+        </h3>
+        <p class="text-[11px] sm:text-xs md:text-sm text-white/40 leading-relaxed mt-3">
+          Born in Newark, Arkansas. Walked on at Wichita State before transferring to
+          Oklahoma, where he averaged 18.3 PPG as a senior. Went undrafted in 2021 —
+          all 30 teams passed. Signed a two-way contract with the Los Angeles Lakers
+          and never looked back.
+        </p>
+        <p class="text-[11px] sm:text-xs md:text-sm text-white/40 leading-relaxed mt-3">
+          Now entering his fifth season, Reaves has evolved from an end-of-bench
+          hopeful into one of the league's most complete guards — a floor general
+          who can score from all three levels, create for others, and close games.
+        </p>
+      </div>
+
+      <!-- Centre divider — desktop only -->
+      <div class="hidden lg:block w-px self-stretch bg-gradient-to-b from-transparent via-amr-gold/20 to-transparent"></div>
+
+      <!-- Horizontal divider — mobile/tablet only -->
+      <div class="lg:hidden w-full h-px bg-gradient-to-r from-transparent via-amr-gold/20 to-transparent"></div>
+
+      <!-- Right column — career highlights -->
+      <div class="text-center lg:text-left">
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-amr-gold/60 block mb-2">Career Highlights</span>
+
+        <ul class="space-y-3 sm:space-y-4 mt-3">
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full bg-amr-gold shrink-0"></span>
+            <span class="text-[11px] sm:text-xs md:text-sm text-white/50 leading-relaxed">
+              <strong class="text-white/70">2023 In-Season Tournament Champion</strong> —
+              Key contributor as the Lakers won the inaugural IST title.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full bg-amr-gold shrink-0"></span>
+            <span class="text-[11px] sm:text-xs md:text-sm text-white/50 leading-relaxed">
+              <strong class="text-white/70">$56M Early Bird Max</strong> —
+              Secured the maximum allowable 'Early Bird' extension (4 Years / $56M), setting a new benchmark for undrafted players coming off rookie deals.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full bg-amr-gold shrink-0"></span>
+            <span class="text-[11px] sm:text-xs md:text-sm text-white/50 leading-relaxed">
+              <strong class="text-white/70">25.4 PPG (2025-26)</strong> —
+              Career-high scoring average alongside LeBron James & Luka Dončić.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full bg-neon-green shrink-0"></span>
+            <span class="text-[11px] sm:text-xs md:text-sm text-white/50 leading-relaxed">
+              <strong class="text-neon-green/80">AMR Managed</strong> —
+              Represented by AMR Agency since day one.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom stat bar -->
+    <!-- Desktop (sm+): single row with dividers -->
+    <div class="hidden sm:flex items-center justify-center gap-6 md:gap-10 lg:gap-16 mt-12 sm:mt-16 md:mt-20">
+      <div class="text-center">
+        <span class="block font-mono text-2xl md:text-3xl font-bold text-neon-green">4</span>
+        <span class="text-[10px] uppercase tracking-widest text-white/30">Seasons</span>
+      </div>
+      <div class="w-px h-8 bg-white/10"></div>
+      <div class="text-center">
+        <span class="block font-mono text-2xl md:text-3xl font-bold text-amr-gold">$56M+</span>
+        <span class="text-[10px] uppercase tracking-widest text-white/30">Contract</span>
+      </div>
+      <div class="w-px h-8 bg-white/10"></div>
+      <div class="text-center">
+        <span class="block font-mono text-2xl md:text-3xl font-bold text-white">25.4</span>
+        <span class="text-[10px] uppercase tracking-widest text-white/30">PPG</span>
+      </div>
+      <div class="w-px h-8 bg-white/10"></div>
+      <div class="text-center">
+        <span class="block font-mono text-2xl md:text-3xl font-bold text-white">6.0</span>
+        <span class="text-[10px] uppercase tracking-widest text-white/30">APG</span>
+      </div>
+      <div class="w-px h-8 bg-white/10"></div>
+      <div class="text-center">
+        <span class="block font-mono text-2xl md:text-3xl font-bold text-white">5.0</span>
+        <span class="text-[10px] uppercase tracking-widest text-white/30">RPG</span>
+      </div>
+    </div>
+
+    <!-- Mobile (< sm): 3 + 2 grid rows -->
+    <div class="sm:hidden mt-12">
+      <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
+        <div class="text-center">
+          <span class="block font-mono text-xl font-bold text-neon-green">4</span>
+          <span class="text-[8px] uppercase tracking-widest text-white/30">Seasons</span>
+        </div>
+        <div class="text-center">
+          <span class="block font-mono text-xl font-bold text-amr-gold">$56M+</span>
+          <span class="text-[8px] uppercase tracking-widest text-white/30">Contract</span>
+        </div>
+        <div class="text-center">
+          <span class="block font-mono text-xl font-bold text-white">25.4</span>
+          <span class="text-[8px] uppercase tracking-widest text-white/30">PPG</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 max-w-[200px] mx-auto mt-4">
+        <div class="text-center">
+          <span class="block font-mono text-xl font-bold text-white">6.0</span>
+          <span class="text-[8px] uppercase tracking-widest text-white/30">APG</span>
+        </div>
+        <div class="text-center">
+          <span class="block font-mono text-xl font-bold text-white">5.0</span>
+          <span class="text-[8px] uppercase tracking-widest text-white/30">RPG</span>
+        </div>
+      </div>
+    </div>
+    </div> <!-- close max-w-7xl -->
+  </div>
+
+  <!-- Accent border bottom -->
+  <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amr-gold/20 to-transparent"></div>
+</section>

@@ -1,0 +1,147 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ABOUT THE AGENCY — magazine-style editorial section
+     ═══════════════════════════════════════════════════════════════ -->
+<section
+  #aboutSection
+  id="about"
+  class="relative py-24 md:py-32 lg:py-40 overflow-hidden bg-amr-black"
+>
+  <!-- subtle grain / ambient glow -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.04]"
+    style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E')"
+  ></div>
+  <div
+    class="pointer-events-none absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-amr-gold/5 blur-[120px]"
+  ></div>
+
+  <!-- ── wrapper ─────────────────────────────────────────────── -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- top rule -->
+    <div class="flex items-center gap-4 mb-12 md:mb-16" #contentBlock>
+      <div class="h-px flex-1 bg-gradient-to-r from-amr-gold/40 to-transparent"></div>
+      <span class="text-xs tracking-[0.3em] text-amr-gold/60 font-mono uppercase">Our Story</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-amr-gold/40 to-transparent"></div>
+    </div>
+
+    <!-- ── 2-column grid ──────────────────────────────────────── -->
+    <div class="grid md:grid-cols-5 gap-12 lg:gap-20">
+      <!-- LEFT COL — sticky title (desktop, CSS sticky) -->
+      <div class="md:col-span-2 self-start">
+        <div class="sticky-title-wrapper">
+          <p class="text-xs tracking-[0.3em] text-amr-gold/60 font-mono uppercase mb-3">
+            About The Agency
+          </p>
+          <h2 class="title-massive font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-white mb-4">
+            BUILT<br />
+            <span class="text-amr-gold">DIFFERENT.</span>
+          </h2>
+          <div class="w-16 h-[2px] bg-amr-gold/60 mb-6"></div>
+          <p class="text-white/50 text-sm leading-relaxed max-w-xs">
+            Five clients. Zero shortcuts. One standard — excellence.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COL — scrolling content -->
+      <div class="md:col-span-3 space-y-16">
+        <!-- mission / origin blocks -->
+        <div
+          *ngFor="let block of blocks; let i = index"
+          #contentBlock
+          class="content-block glass-card p-6 sm:p-8 lg:p-10"
+        >
+          <span
+            class="inline-block text-[10px] tracking-[0.3em] font-mono uppercase mb-4 px-3 py-1 rounded-full border"
+            [ngClass]="{
+              'text-amr-gold/80 border-amr-gold/20 bg-amr-gold/5': block.accent === 'gold',
+              'text-neon-green/80 border-neon-green/20 bg-neon-green/5': block.accent === 'green'
+            }"
+          >
+            {{ block.label }}
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white mb-4">
+            {{ block.title }}
+          </h3>
+          <p class="text-white/60 text-sm sm:text-base leading-relaxed">
+            {{ block.body }}
+          </p>
+        </div>
+
+        <!-- ── leadership block ───────────────────────────────── -->
+        <div #contentBlock class="content-block">
+          <span
+            class="inline-block text-[10px] tracking-[0.3em] font-mono uppercase mb-6 text-amr-gold/60"
+          >
+            Leadership
+          </span>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div
+              *ngFor="let leader of leaders"
+              class="leader-card glass-card p-6 group cursor-default"
+            >
+              <!-- monogram -->
+              <div
+                class="w-14 h-14 rounded-full bg-amr-gold/10 border border-amr-gold/30 flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-amr-gold/20"
+              >
+                <span class="font-display text-amr-gold text-lg">{{ leader.initial }}</span>
+              </div>
+
+              <h4 class="font-display text-xl text-white mb-1">{{ leader.name }}</h4>
+              <p class="text-amr-gold/70 text-xs tracking-[0.15em] font-mono uppercase mb-3">
+                {{ leader.role }}
+              </p>
+              <p class="text-white/50 text-xs sm:text-sm leading-relaxed">
+                {{ leader.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── signature / credo block ─────────────────────── -->
+        <div #signatureBlock #contentBlock class="content-block text-center py-12">
+          <p class="text-white/40 text-xs tracking-[0.3em] font-mono uppercase mb-6">
+            Signed by the founders
+          </p>
+
+          <!-- decorative SVG signatures -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mb-8">
+            <svg class="w-28 sm:w-36 h-10 sm:h-12" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                #signaturePath1
+                class="signature-path"
+                d="M5 40 Q20 5, 40 25 T80 15 Q105 5, 120 30 T155 20"
+                stroke="#D4AF37"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="w-28 sm:w-36 h-10 sm:h-12" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                #signaturePath2
+                class="signature-path"
+                d="M5 30 Q30 5, 50 25 T90 10 Q120 5, 140 35 T155 25"
+                stroke="#D4AF37"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <blockquote class="font-display text-lg sm:text-xl md:text-2xl text-white/80 italic mb-4">
+            "We bet on people, not odds."
+          </blockquote>
+
+          <div class="mt-8">
+            <span
+              class="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white/[0.03] select-none leading-none"
+            >
+              AMR
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

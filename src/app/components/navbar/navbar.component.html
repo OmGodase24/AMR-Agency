@@ -1,0 +1,83 @@
+<nav class="fixed top-0 left-0 right-0 z-[100] transition-all duration-500">
+  <!-- Glass backdrop -->
+  <div class="absolute inset-0 bg-amr-black/90 backdrop-blur-xl border-b border-white/10"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-14 sm:h-16 md:h-20">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-xl sm:text-2xl md:text-3xl font-display tracking-widest text-gradient-gold">
+          AMR
+        </span>
+        <div class="hidden sm:block w-px h-6 sm:h-8 bg-white/20"></div>
+        <span class="hidden sm:block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/40 font-light">
+          Agency
+        </span>
+      </div>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li>
+          <a href="#home" class="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-amr-gold transition-colors duration-300">
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="#journey" class="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-amr-gold transition-colors duration-300">
+            Journey
+          </a>
+        </li>
+        <li>
+          <a href="#roster" class="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-amr-gold transition-colors duration-300">
+            Roster
+          </a>
+        </li>
+        <li>
+          <a href="#vault" class="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-amr-gold transition-colors duration-300">
+            Vault
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-amr-gold transition-colors duration-300">
+            About
+          </a>
+        </li>
+        <li>
+          <a href="#contact"
+             class="px-5 py-2 text-xs uppercase tracking-[0.2em] border border-amr-gold/40 text-amr-gold hover:bg-amr-gold hover:text-amr-black transition-all duration-300 rounded-sm">
+            Contact
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        (click)="toggleMobileMenu()"
+        class="md:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+        aria-label="Toggle menu">
+        <span class="block w-6 h-px bg-white transition-all duration-300"
+              [class.rotate-45]="mobileMenuOpen()"
+              [class.translate-y-[7px]]="mobileMenuOpen()"></span>
+        <span class="block w-6 h-px bg-white transition-all duration-300"
+              [class.opacity-0]="mobileMenuOpen()"></span>
+        <span class="block w-6 h-px bg-white transition-all duration-300"
+              [class.-rotate-45]="mobileMenuOpen()"
+              [class.-translate-y-[7px]]="mobileMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (mobileMenuOpen()) {
+    <div class="md:hidden relative bg-amr-black/95 backdrop-blur-xl border-t border-white/5">
+      <ul class="flex flex-col items-center gap-5 sm:gap-6 py-6 sm:py-8">
+        <li><a (click)="toggleMobileMenu()" href="#home" class="text-sm uppercase tracking-[0.2em] text-white/70 hover:text-amr-gold transition-colors">Home</a></li>
+        <li><a (click)="toggleMobileMenu()" href="#journey" class="text-sm uppercase tracking-[0.2em] text-white/70 hover:text-amr-gold transition-colors">Journey</a></li>
+        <li><a (click)="toggleMobileMenu()" href="#roster" class="text-sm uppercase tracking-[0.2em] text-white/70 hover:text-amr-gold transition-colors">Roster</a></li>
+        <li><a (click)="toggleMobileMenu()" href="#vault" class="text-sm uppercase tracking-[0.2em] text-white/70 hover:text-amr-gold transition-colors">Vault</a></li>
+        <li><a (click)="toggleMobileMenu()" href="#about" class="text-sm uppercase tracking-[0.2em] text-white/70 hover:text-amr-gold transition-colors">About</a></li>
+        <li><a (click)="toggleMobileMenu()" href="#contact" class="text-sm uppercase tracking-[0.2em] text-amr-gold border border-amr-gold/40 px-6 py-2 rounded-sm">Contact</a></li>
+      </ul>
+    </div>
+  }
+</nav>

@@ -1,0 +1,46 @@
+<section
+  #heroSection
+  id="home"
+  class="hero-section relative h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-amr-black px-4">
+
+  <!-- Subtle purple radial glow in background -->
+  <div class="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,_rgba(85,37,131,0.12)_0%,_transparent_60%)]"></div>
+
+  <!-- Ambient glow spots for depth -->
+  <div class="glow-spot glow-spot--gold -top-40 -right-40 sm:-top-60 sm:-right-60" aria-hidden="true"></div>
+  <div class="glow-spot glow-spot--purple -bottom-40 -left-40 sm:-bottom-60 sm:-left-60" aria-hidden="true"></div>
+
+  <!-- Grid lines overlay -->
+  <div class="absolute inset-0 z-[1] opacity-[0.04]">
+    <div class="h-full w-full"
+         style="background-image: linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
+                                  linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+                background-size: 40px 40px;"></div>
+  </div>
+
+  <!-- Main Hero Content -->
+  <div class="relative z-[10] flex flex-col items-center gap-3 sm:gap-5 md:gap-6 px-4 w-full max-w-5xl">
+    <!-- Small label -->
+    <span class="text-[8px] sm:text-[10px] md:text-xs uppercase tracking-[0.2em] sm:tracking-[0.4em] text-amr-gold font-light text-center">
+      Boutique Sports Management
+    </span>
+
+    <!-- The hero text that gets animated -->
+    <h1
+      #heroText
+      class="hero-headline font-display text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl text-white tracking-wider text-center leading-none select-none">
+      QUALITY &gt; QUANTITY
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="max-w-[280px] sm:max-w-md text-center text-[11px] sm:text-sm md:text-base text-white/50 font-light leading-relaxed">
+      We don’t collect clients. We build legacies.
+    </p>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-3 sm:bottom-6 z-[10] flex flex-col items-center gap-0.5 sm:gap-2 animate-bounce">
+    <span class="text-[7px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/20 mb-0.5 sm:mb-1">Scroll</span>
+    <div class="w-px h-4 sm:h-8 bg-gradient-to-b from-amr-gold/40 to-transparent"></div>
+  </div>
+</section>

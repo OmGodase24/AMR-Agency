@@ -1,0 +1,65 @@
+<svg
+  #radarSvg
+  viewBox="0 0 300 300"
+  xmlns="http://www.w3.org/2000/svg"
+  class="radar-svg"
+>
+  <!-- Grid rings (5 hexagons) -->
+  @for (ring of gridRings; track $index) {
+    <polygon
+      [attr.points]="ring"
+      class="grid-ring"
+      [class.grid-ring--outer]="$index === 4"
+    />
+  }
+
+  <!-- Axis lines -->
+  @for (axis of axisLines; track $index) {
+    <line
+      [attr.x1]="axis.x1"
+      [attr.y1]="axis.y1"
+      [attr.x2]="axis.x2"
+      [attr.y2]="axis.y2"
+      class="axis-line"
+    />
+  }
+
+  <!-- Data polygon -->
+  <polygon
+    #radarPolygon
+    [attr.points]="polygonPoints"
+    class="data-polygon"
+  />
+
+  <!-- Data points & labels -->
+  @for (point of points; track $index) {
+    <!-- Dot on vertex -->
+    <circle
+      [attr.cx]="point.x"
+      [attr.cy]="point.y"
+      r="4"
+      class="data-dot"
+    />
+
+    <!-- Label -->
+    <text
+      [attr.x]="point.labelX"
+      [attr.y]="point.labelY"
+      class="radar-label"
+      text-anchor="middle"
+      dominant-baseline="central"
+    >
+      {{ point.label }}
+    </text>
+
+    <!-- Value -->
+    <text
+      [attr.x]="point.x"
+      [attr.y]="point.y - 12"
+      class="radar-value"
+      text-anchor="middle"
+    >
+      {{ point.value }}
+    </text>
+  }
+</svg>

@@ -1,0 +1,52 @@
+:host {
+  // Hide on touch devices
+  @media (hover: none) and (pointer: coarse) {
+    display: none !important;
+  }
+}
+
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #39FF14; // neon-green
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 10px rgba(57, 255, 20, 0.6),
+    0 0 20px rgba(57, 255, 20, 0.4),
+    0 0 30px rgba(57, 255, 20, 0.2);
+}
+
+.cursor-ring {
+  width: 48px;
+  height: 48px;
+  background-color: transparent;
+  border: 2px solid #39FF14;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  box-shadow:
+    0 0 15px rgba(57, 255, 20, 0.3),
+    inset 0 0 15px rgba(57, 255, 20, 0.1);
+  transition: border-color 0.2s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(57, 255, 20, 0.2);
+  }
+}
+
+// Optional: Add a subtle glow effect when hovering featured elements
+:host-context(.featured-hover) {
+  .cursor-ring {
+    border-color: #D4AF37; // gold for featured players
+    box-shadow:
+      0 0 20px rgba(212, 175, 55, 0.4),
+      inset 0 0 20px rgba(212, 175, 55, 0.15);
+  }
+}

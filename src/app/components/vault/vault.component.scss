@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════
+   The Vault — Masonry grid styling
+   Fully responsive: 320px → 2560px+
+   ═══════════════════════════════════════════ */
+
+:host {
+  display: block;
+}
+
+/* Masonry grid using CSS Grid with auto-placement */
+.vault-grid {
+  display: grid;
+  gap: 4px;
+
+  /* Mobile (320px - 479px) — 2 columns */
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 280px;
+
+  /* Mobile landscape / large phones (480px - 639px) */
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 240px;
+    gap: 4px;
+  }
+
+  /* Small tablets / Nest Hub (640px - 767px) */
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 220px;
+    gap: 4px;
+  }
+
+  /* iPad / tablets (768px - 1023px) */
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+    gap: 4px;
+  }
+
+  /* Small laptops (1024px - 1279px) */
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 240px;
+    gap: 6px;
+  }
+
+  /* Laptops / desktops (1280px - 1535px) */
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 280px;
+    gap: 6px;
+  }
+
+  /* Large monitors (1536px - 1919px) */
+  @media (min-width: 1536px) {
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 320px;
+    gap: 6px;
+  }
+
+  /* Ultra-wide / 4K (1920px+) */
+  @media (min-width: 1920px) {
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 380px;
+    gap: 8px;
+  }
+}
+
+/* Grid item variants */
+.vault-item {
+  position: relative;
+  min-height: 180px;
+  background: rgba(26, 26, 26, 0.5);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: scale(1.02);
+    z-index: 10;
+  }
+
+  /* Touch devices — no hover scale to prevent layout shift */
+  @media (hover: none) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Tall items span 2 rows */
+.vault-tall {
+  @media (min-width: 1024px) {
+    grid-row: span 2;
+  }
+}
+
+/* Wide items span 2 columns */
+.vault-wide {
+  grid-column: span 1;
+
+  @media (min-width: 640px) {
+    grid-column: span 2;
+  }
+}
+
+/* Image styling — grayscale by default, color on hover */
+.vault-image {
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.6s ease, transform 0.6s ease;
+  will-change: filter, transform;
+  /* Default: center top to prioritize faces */
+  object-position: center top;
+
+  .vault-item:hover & {
+    filter: grayscale(0%) contrast(1);
+    transform: scale(1.05);
+  }
+
+  /* Touch devices — immediate color on tap */
+  @media (hover: none) {
+    .vault-item:active & {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .vault-item:hover & {
+      transform: none;
+    }
+  }
+}
+
+/* Staggered reveal animation handled by GSAP */
+.vault-item {
+  will-change: transform, opacity;
+}
